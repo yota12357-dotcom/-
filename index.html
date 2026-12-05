@@ -1,3 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEO TIME</title>
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
 
 * {
   box-sizing: border-box;
@@ -5,85 +17,130 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+
   color: #eaf6ff;
-  background:
-    radial-gradient(ellipse at 75% 75%,
-      rgba(0, 75, 180, 0.18), transparent 40%),
-    radial-gradient(ellipse at 20% 15%,
-      rgba(0, 35, 90, 0.2), transparent 45%),
-    #02040a;
   font-family: "Segoe UI", sans-serif;
-}
 
-/* 星と青い光の背景 */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 15% 20%, #ffffff 1px, transparent 2px),
-    radial-gradient(circle at 75% 15%, #6abaff 1px, transparent 2px),
-    radial-gradient(circle at 85% 65%, #ffffff 1px, transparent 2px),
-    radial-gradient(circle at 35% 80%, #4a9fff 1px, transparent 2px),
-    radial-gradient(circle at 55% 30%, #ffffff 1px, transparent 2px);
-  opacity: 0.65;
-}
-
-/* 青い光の軌跡 */
-body::after {
-  content: "";
-  position: fixed;
-  width: 120%;
-  height: 55%;
-  left: -10%;
-  top: 35%;
-  pointer-events: none;
   background:
     radial-gradient(
-      ellipse at 50% 50%,
-      transparent 48%,
-      rgba(0, 100, 255, 0.05) 51%,
-      rgba(0, 130, 255, 0.75) 52%,
-      rgba(0, 70, 200, 0.15) 53%,
-      transparent 57%
-    );
-  filter: blur(5px);
-  transform: rotate(-8deg);
-  opacity: 0.8;
+      ellipse at 50% 85%,
+      rgba(12, 58, 150, 0.28),
+      transparent 60%
+    ),
+    #030a1c;
 }
 
-/* メイン画面 */
+/* =========================
+   メイン画面
+========================= */
+
 .container {
   position: relative;
-  z-index: 1;
-  width: min(92vw, 1050px);
-  aspect-ratio: 16 / 9;
-  max-height: 88vh;
-  padding: 4% 6%;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 4vw 7vw;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border: 1px solid rgba(50, 145, 255, 0.22);
-  border-radius: 18px;
-  background: rgba(2, 8, 20, 0.72);
-  box-shadow:
-    0 0 35px rgba(0, 90, 255, 0.12),
-    inset 0 0 40px rgba(0, 70, 180, 0.06);
-  backdrop-filter: blur(8px);
+
+  background: transparent;
 }
 
-/* 時計とストップウォッチ */
+/* =========================
+   シンプルにぼかした波線背景（SVG）
+========================= */
+
+.wave-bg {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  z-index: 0;
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.wave-soft-lines {
+  transform-origin: 50% 65%;
+  filter: blur(8px);
+  animation: gentleWave 9s ease-in-out infinite alternate;
+}
+
+.wave-soft-glow {
+  transform-origin: 50% 65%;
+  filter: blur(18px);
+  opacity: 0.72;
+  animation: gentleWaveGlow 11.5s ease-in-out infinite alternate;
+}
+
+@keyframes gentleWave {
+  0% {
+    transform: translate3d(-1.5%, 1%, 0) scale(1.01) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.03) rotate(0.7deg);
+  }
+}
+
+@keyframes gentleWaveGlow {
+  0% {
+    transform: translate3d(1.2%, -0.8%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-1.2%, 1%, 0) scale(1.04);
+  }
+}
+
+/* コンテンツを背景より手前に表示 */
+
+.container > *:not(.wave-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+  text-align: center;
+  letter-spacing: 8px;
+  color: #398cff;
+  font-size: clamp(14px, 2vw, 22px);
+
+  margin-bottom: 25px;
+
+  text-shadow:
+    0 0 10px #0055ff,
+    0 0 25px rgba(0, 80, 255, 0.7);
+}
+
+/* =========================
+   時計とストップウォッチ
+========================= */
+
 .main {
   display: grid;
   grid-template-columns: 1fr 1fr;
+
   align-items: center;
-  gap: 5%;
+  gap: 5vw;
+
+  flex: 1;
 }
 
 .clock-area,
@@ -91,39 +148,451 @@ body::after {
   text-align: center;
 }
 
-.clock-time {
-  font-size: clamp(30px, 5vw, 65px);
+/* ラベル */
+
+.caption {
+  color: #397fda;
+  letter-spacing: 5px;
+  font-size: clamp(11px, 1.3vw, 16px);
+
+  margin-bottom: 25px;
+
+  text-shadow: 0 0 12px #0055ff;
+}
+
+/* =========================
+   現在時刻
+========================= */
+
+#clock {
+  color: #d8edff;
+
+  font-size: clamp(45px, 7vw, 100px);
   font-weight: 300;
   letter-spacing: 4px;
-  text-shadow: 0 0 20px rgba(40, 140, 255, 0.7);
+
+  text-shadow:
+    0 0 10px #006aff,
+    0 0 25px #0055ff,
+    0 0 50px rgba(0, 90, 255, 0.7);
 }
+
+#date {
+  color: #8ba8c9;
+
+  font-size: clamp(13px, 1.5vw, 19px);
+  letter-spacing: 2px;
+
+  margin-top: 20px;
+}
+
+/* =========================
+   ストップウォッチの円
+========================= */
 
 .stopwatch-circle {
-  width: min(30vw, 330px);
+  position: relative;
+
+  width: min(36vw, 410px);
   aspect-ratio: 1;
+
   margin: auto;
-  border: 2px solid #168cff;
+
+  border: 2px solid #075cff;
   border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(3, 12, 32, 0.35);
+
   box-shadow:
-    0 0 15px #087bff,
-    inset 0 0 25px rgba(0, 110, 255, 0.18);
+    0 0 12px #004cff,
+    0 0 35px rgba(0, 80, 255, 0.65),
+    inset 0 0 30px rgba(0, 55, 180, 0.25);
 }
 
-/* 横画面のスマホ */
+/* 円の内側の装飾 */
+
+.stopwatch-circle::before {
+  content: "";
+  position: absolute;
+
+  width: 88%;
+  height: 88%;
+
+  border: 1px solid rgba(0, 110, 255, 0.25);
+  border-radius: 50%;
+}
+
+/* ストップウォッチの数字 */
+
+#stopwatch {
+  color: #e3f3ff;
+
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 300;
+  letter-spacing: 3px;
+
+  text-shadow:
+    0 0 12px #006aff,
+    0 0 30px #0055ff;
+}
+
+#milliseconds {
+  color: #398cff;
+
+  font-size: clamp(12px, 1.5vw, 18px);
+  letter-spacing: 4px;
+
+  margin-top: 8px;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+  margin-top: 18px;
+}
+
+button {
+  min-width: 120px;
+  padding: 12px 25px;
+
+  border: 1px solid #075cff;
+  border-radius: 30px;
+
+  color: #eaf6ff;
+  background: rgba(0, 35, 120, 0.35);
+
+  font-size: 13px;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+
+  box-shadow:
+    0 0 10px rgba(0, 75, 255, 0.2);
+}
+
+button:hover {
+  background: #064bd6;
+
+  box-shadow:
+    0 0 15px #075cff,
+    0 0 30px rgba(0, 80, 255, 0.5);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   スマホ横画面対応
+========================= */
+
 @media (max-width: 700px) and (orientation: landscape) {
+
   .container {
-    width: 96vw;
-    height: 92vh;
-    max-height: none;
-    aspect-ratio: auto;
-    padding: 2% 4%;
+    padding: 2vh 4vw;
+  }
+
+  .header {
+    font-size: 12px;
+    margin-bottom: 5px;
+    letter-spacing: 5px;
+  }
+
+  .main {
+    gap: 2vw;
+  }
+
+  .caption {
+    margin-bottom: 10px;
+  }
+
+  #clock {
+    font-size: clamp(24px, 6vh, 48px);
+  }
+
+  #date {
+    font-size: 11px;
+    margin-top: 8px;
   }
 
   .stopwatch-circle {
-    width: min(40vh, 220px);
+    width: min(44vh, 195px);
   }
 
-  .clock-time {
-    font-size: clamp(24px, 6vh, 42px);
+  #stopwatch {
+    font-size: clamp(23px, 5.5vh, 38px);
+  }
+
+  #milliseconds {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  .buttons {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  button {
+    min-width: 75px;
+    padding: 8px 13px;
+    font-size: 10px;
   }
 }
+
+/* =========================
+   動きを控えたい環境への対応
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-soft-lines,
+  .wave-soft-glow {
+    animation: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- シンプルにぼかした青い波線背景 -->
+  <svg class="wave-bg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="softWaveGrad1" x1="0%" y1="60%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#1b78ff" stop-opacity="0.35" />
+        <stop offset="25%" stop-color="#38a6ff" stop-opacity="0.82" />
+        <stop offset="55%" stop-color="#1464e8" stop-opacity="0.68" />
+        <stop offset="82%" stop-color="#3ba8ff" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#1668eb" stop-opacity="0.3" />
+      </linearGradient>
+
+      <linearGradient id="softWaveGrad2" x1="0%" y1="75%" x2="100%" y2="65%">
+        <stop offset="0%" stop-color="#0f52c4" stop-opacity="0.25" />
+        <stop offset="40%" stop-color="#2994ff" stop-opacity="0.72" />
+        <stop offset="75%" stop-color="#1b78ff" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#0f52c4" stop-opacity="0.25" />
+      </linearGradient>
+    </defs>
+
+    <!-- ぼかした広い光のにじみ -->
+    <g class="wave-soft-glow">
+      <path fill="none" stroke="url(#softWaveGrad2)" stroke-width="95" stroke-linecap="round"
+        d="M -100 660 C 320 510, 620 880, 1080 830 C 1450 790, 1680 650, 2020 710" />
+    </g>
+
+    <!-- シンプルなぼかし波線群 -->
+    <g class="wave-soft-lines">
+      <path fill="none" stroke="url(#softWaveGrad1)" stroke-width="26" stroke-linecap="round"
+        d="M -100 650 C 310 490, 610 870, 1070 820 C 1440 780, 1670 640, 2020 700" />
+      <path fill="none" stroke="url(#softWaveGrad1)" stroke-width="14" stroke-linecap="round"
+        d="M -100 710 C 340 540, 640 910, 1100 845 C 1460 795, 1690 675, 2020 735" />
+      <path fill="none" stroke="url(#softWaveGrad2)" stroke-width="8" stroke-linecap="round"
+        d="M -100 770 C 360 610, 670 930, 1120 855 C 1480 805, 1700 710, 2020 760" />
+      <path fill="none" stroke="#66c7ff" stroke-width="4" stroke-linecap="round" opacity="0.65"
+        d="M -100 680 C 325 515, 625 890, 1085 832 C 1450 788, 1680 660, 2020 718" />
+    </g>
+  </svg>
+
+  <div class="header">
+    ◆ N E O  /  T I M E ◆
+  </div>
+
+  <div class="main">
+
+    <!-- 現在時刻 -->
+
+    <div class="clock-area">
+
+      <div class="caption">
+        CURRENT TIME
+      </div>
+
+      <div id="clock">
+        00:00:00
+      </div>
+
+      <div id="date"></div>
+
+    </div>
+
+    <!-- ストップウォッチ -->
+
+    <div class="stopwatch-area">
+
+      <div class="caption">
+        STOPWATCH
+      </div>
+
+      <div class="stopwatch-circle">
+
+        <div id="stopwatch">
+          00:00
+        </div>
+
+        <div id="milliseconds">
+          .00 SEC
+        </div>
+
+      </div>
+
+      <div class="buttons">
+
+        <button id="toggleBtn" type="button" onclick="toggleStartStop()">
+          START
+        </button>
+
+        <button id="resetBtn" type="button" onclick="reset()">
+          RESET
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* =========================
+   現在時刻
+========================= */
+
+function updateClock() {
+
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ja-JP", {
+      hour12: false
+    });
+
+  const datePart = now.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric"
+  });
+
+  const weekdayPart = now.toLocaleDateString("en-US", {
+    weekday: "short"
+  });
+
+  document.getElementById("date").textContent =
+    `${datePart}, ${weekdayPart}`;
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+/* =========================
+   ストップウォッチ（START/STOP統合・RESET独立）
+========================= */
+
+let startTime = 0;
+let elapsed = 0;
+let timer = null;
+
+function updateToggleButton() {
+  const btn = document.getElementById("toggleBtn");
+  btn.textContent = timer ? "STOP" : "START";
+}
+
+/* 表示更新 */
+function displayStopwatch() {
+
+  const total =
+    elapsed +
+    (timer ? performance.now() - startTime : 0);
+
+  const ms = Math.floor(total / 10) % 100;
+  const seconds = Math.floor(total / 1000) % 60;
+  const minutes = Math.floor(total / 60000);
+
+  document.getElementById("stopwatch").textContent =
+    String(minutes).padStart(2, "0") +
+    ":" +
+    String(seconds).padStart(2, "0");
+
+  document.getElementById("milliseconds").textContent =
+    "." +
+    String(ms).padStart(2, "0") +
+    " SEC";
+
+}
+
+/* START */
+function start() {
+
+  if (timer) return;
+
+  startTime = performance.now();
+  timer = setInterval(displayStopwatch, 10);
+  updateToggleButton();
+
+}
+
+/* STOP */
+function stop() {
+
+  if (!timer) return;
+
+  elapsed += performance.now() - startTime;
+  clearInterval(timer);
+  timer = null;
+
+  displayStopwatch();
+  updateToggleButton();
+
+}
+
+/* START / STOP 切り替え */
+function toggleStartStop() {
+
+  if (timer) {
+    stop();
+  } else {
+    start();
+  }
+
+}
+
+/* RESET */
+function reset() {
+
+  clearInterval(timer);
+
+  timer = null;
+  elapsed = 0;
+  startTime = 0;
+
+  displayStopwatch();
+  updateToggleButton();
+
+}
+
+/* 初期表示 */
+displayStopwatch();
+updateToggleButton();
+
+</script>
+
+</body>
+</html>
