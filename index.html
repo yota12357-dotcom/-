@@ -1,0 +1,129 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #eaf6ff;
+  background:
+    radial-gradient(ellipse at 75% 75%,
+      rgba(0, 75, 180, 0.18), transparent 40%),
+    radial-gradient(ellipse at 20% 15%,
+      rgba(0, 35, 90, 0.2), transparent 45%),
+    #02040a;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 星と青い光の背景 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 75% 15%, #6abaff 1px, transparent 2px),
+    radial-gradient(circle at 85% 65%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 35% 80%, #4a9fff 1px, transparent 2px),
+    radial-gradient(circle at 55% 30%, #ffffff 1px, transparent 2px);
+  opacity: 0.65;
+}
+
+/* 青い光の軌跡 */
+body::after {
+  content: "";
+  position: fixed;
+  width: 120%;
+  height: 55%;
+  left: -10%;
+  top: 35%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 48%,
+      rgba(0, 100, 255, 0.05) 51%,
+      rgba(0, 130, 255, 0.75) 52%,
+      rgba(0, 70, 200, 0.15) 53%,
+      transparent 57%
+    );
+  filter: blur(5px);
+  transform: rotate(-8deg);
+  opacity: 0.8;
+}
+
+/* メイン画面 */
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 1050px);
+  aspect-ratio: 16 / 9;
+  max-height: 88vh;
+  padding: 4% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(50, 145, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(2, 8, 20, 0.72);
+  box-shadow:
+    0 0 35px rgba(0, 90, 255, 0.12),
+    inset 0 0 40px rgba(0, 70, 180, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+/* 時計とストップウォッチ */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+}
+
+.clock-area,
+.stopwatch-area {
+  text-align: center;
+}
+
+.clock-time {
+  font-size: clamp(30px, 5vw, 65px);
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(40, 140, 255, 0.7);
+}
+
+.stopwatch-circle {
+  width: min(30vw, 330px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 2px solid #168cff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px #087bff,
+    inset 0 0 25px rgba(0, 110, 255, 0.18);
+}
+
+/* 横画面のスマホ */
+@media (max-width: 700px) and (orientation: landscape) {
+  .container {
+    width: 96vw;
+    height: 92vh;
+    max-height: none;
+    aspect-ratio: auto;
+    padding: 2% 4%;
+  }
+
+  .stopwatch-circle {
+    width: min(40vh, 220px);
+  }
+
+  .clock-time {
+    font-size: clamp(24px, 6vh, 42px);
+  }
+}
